@@ -3,6 +3,10 @@
 > **Never miss a deadline. Never submit incomplete work.**  
 > Built for **Cosmicraft Labs AI Agent Hackathon 2026** (Open Innovation) by **Team `doomsday`** (Majjari Venkata Rushendra Sagar & Murimuri Vishal).
 
+- **Live Public Deployment:** [https://deadlinepilot-henna.vercel.app](https://deadlinepilot-henna.vercel.app)
+- **Public GitHub Repository:** [https://github.com/flashvenkat/deadlinepilot](https://github.com/flashvenkat/deadlinepilot)
+- **Demo Video (`1m 43s`, `1080p`):** [docs/demo/DeadlinePilot_Demo.mp4](docs/demo/DeadlinePilot_Demo.mp4) | Thumbnail: [docs/demo/DeadlinePilot_Thumbnail.png](docs/demo/DeadlinePilot_Thumbnail.png)
+
 DeadlinePilot is a tool-using submission readiness agent that autonomously parses hackathon requirements, verifies external deliverables (**GitHub repositories**, **live HTTPS deployments**, **demo videos**, and **timezone-aware deadlines**), detects silent submission blockers (404s, private repos, missing READMEs, expired cutoffs), prioritizes corrective actions, and enforces a **human-approval boundary** before external submission.
 
 ---
@@ -50,7 +54,7 @@ npm run build
 npx playwright test
 ```
 
-See [docs/SECURITY.md](docs/SECURITY.md), [docs/EVALUATION.md](docs/EVALUATION.md), and [docs/DEMO_VIDEO_GUIDE.md](docs/DEMO_VIDEO_GUIDE.md) for security controls, benchmark results against a non-agentic checklist baseline, and demonstration instructions.
+See [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md), [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md), [docs/SECURITY_AUDIT.md](docs/SECURITY_AUDIT.md), [docs/EVALUATION_RESULTS.md](docs/EVALUATION_RESULTS.md), [docs/TEST_REPORT.md](docs/TEST_REPORT.md), and [docs/DEMO_VIDEO_GUIDE.md](docs/DEMO_VIDEO_GUIDE.md) for architecture, verified `22/22` Vitest + `1/1` Playwright E2E results, live `qwen2.5-coder:7b-instruct-q4_K_M` LLM verification, and demonstration details.
 
 ---
 

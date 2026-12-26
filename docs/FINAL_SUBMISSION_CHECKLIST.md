@@ -7,5 +7,5 @@
 - **Required Unstop Fields:**
   1. `Project Name`: `DeadlinePilot — Autonomous Submission Readiness Agent`
   2. `GitHub Repository Link`: `https://github.com/flashvenkat/deadlinepilot`
-  3. `Live Project / Deployment Link`: *(populated after Vercel deployment & smoke test)*
-  4. `Project Demo Video`: *(populated after ≤3-min video upload)*
+  3. `Live Project / Deployment Link`: `https://deadlinepilot-henna.vercel.app` (verified HTTP 200 public access + live `/api/agent/verify` smoke test)
+  4. `Project Demo Video`: Upload `C:\Users\mrush\DeadlinePilot\docs\demo\DeadlinePilot_Demo.mp4` (`105.12s`, `1920×1080`, `3.14 MB`) to YouTube with `DeadlinePilot_Thumbnail.png` and paste the YouTube URL here before clicking Submit on Unstop.

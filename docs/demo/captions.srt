@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:12,852
+Hackathon teams often lose submissions to 404 deployments, private GitHub repos, missing READMEs, or timezone errors.
+
+2
+00:00:12,852 --> 00:00:22,404
+Meet DeadlinePilot — an autonomous submission readiness agent built by Team doomsday for Cosmicraft Labs 2026.
+
+3
+00:00:22,404 --> 00:00:38,325
+In the competition workspace, DeadlinePilot uses local Qwen 2.5 Coder 7B to extract rules and select verification tools dynamically.
+
+4
+00:00:38,325 --> 00:00:51,831
+Running a live audit executes real probes against the GitHub API, public HTTPS deployments, and timezone deadline math.
+
+5
+00:00:51,831 --> 00:01:03,888
+In ~1 second, it detects a 404 GitHub repo and missing video, scoring 45% and ranking critical fixes first.
+
+6
+00:01:03,888 --> 00:01:18,259
+Security is fail-closed: cloud metadata SSRF URLs (169.254.169.254) are blocked pre-request and prompt injections are flagged.
+
+7
+00:01:18,259 --> 00:01:32,351
+Re-running with verified public links passes all checks, exposes raw JSON evidence, and enforces a Human Approval Gate.
+
+8
+00:01:32,351 --> 00:01:43,183
+Export the Markdown or JSON readiness report in one click. DeadlinePilot: never miss a deadline, never submit incomplete work.
