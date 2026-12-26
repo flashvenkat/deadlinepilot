@@ -132,4 +132,96 @@ describe("Integration: DeadlinePilot Agent Loop & Baseline Evaluation", () => {
     expect(failedCount).toBe(3);
     expect(agent.verdict).toBe("BLOCKED");
   });
+
+  it("executes live-llm mode when an authorized provider returns structured tool selection", async () => {
+    const origKey = process.env.OPENAI_API_KEY;
+    process.env.OPENAI_API_KEY = "sk-test-mock";
+    try {
+      const mockFetch: typeof fetch = async (input) => {
+        const url = String(input);
+        if (url.includes("api.openai.com")) {
+          return new Response(
+            JSON.stringify({
+              choices: [
+                {
+                  message: {
+                    content: JSON.stringify({
+                      requirements: [
+                        {
+                          id: "req-1",
+                          title: "GitHub Repo",
+                          category: "github",
+                          mandatory: true,
+                          details: "Public GitHub repo required.",
+                        },
+                      ],
+                      selected_tools: ["github_verify", "deadline_plan"],
+                    }),
+                  },
+                },
+              ],
+            }),
+            { status: 200 }
+          );
+        }
+        if (url.endsWith("/readme")) return new Response(JSON.stringify({ size: 800 }), { status: 200 });
+        if (url.endsWith("/contents/docs")) return new Response("[]", { status: 200 });
+        return new Response(
+          JSON.stringify({ private: false, default_branch: "main", license: { spdx_id: "MIT" } }),
+          { status: 200 }
+        );
+      };
+
+      const res = await runDeadlinePilotAgent(
+        {
+          competitionName: "LLM Planning Test",
+          requirementsText: "Submit public GitHub repo.",
+          deadlineIso: "2026-12-27T20:00:00+05:30",
+          timezone: "Asia/Kolkata",
+          githubUrl: "https://github.com/flashvenkat/deadlinepilot",
+          preferredMode: "auto",
+        },
+        { fetchImpl: mockFetch, lookupFn: publicLookup }
+      );
+      expect(res.executionMode).toBe("live-llm");
+      expect(res.provider).toBe("openai");
+      expect(res.deliverables.some((d) => d.id === "github" && d.status === "verified")).toBe(true);
+    } finally {
+      process.env.OPENAI_API_KEY = origKey;
+    }
+  });
+
+  it("falls back gracefully to deterministic mode when LLM returns malformed JSON", async () => {
+    const origKey = process.env.OPENAI_API_KEY;
+    process.env.OPENAI_API_KEY = "sk-test-mock";
+    try {
+      const mockFetch: typeof fetch = async (input) => {
+        const url = String(input);
+        if (url.includes("api.openai.com")) {
+          return new Response(
+            JSON.stringify({ choices: [{ message: { content: "{not valid json" } }] }),
+            { status: 200 }
+          );
+        }
+        return new Response("Not Found", { status: 404 });
+      };
+
+      const res = await runDeadlinePilotAgent(
+        {
+          competitionName: "Fallback Test",
+          requirementsText: "Submit GitHub repo and live deployment.",
+          deadlineIso: "2026-12-27T20:00:00+05:30",
+          timezone: "Asia/Kolkata",
+          githubUrl: "https://github.com/flashvenkat/missing",
+          preferredMode: "auto",
+        },
+        { fetchImpl: mockFetch, lookupFn: publicLookup }
+      );
+      expect(res.executionMode).toBe("deterministic");
+      expect(res.modelName).toBe("rule-planner-fallback");
+      expect(res.deliverables.length).toBeGreaterThanOrEqual(2);
+    } finally {
+      process.env.OPENAI_API_KEY = origKey;
+    }
+  });
 });

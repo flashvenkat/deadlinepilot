@@ -37,10 +37,11 @@ export async function runDeadlinePilotAgent(
   );
 
   const providerConfig = await detectAuthorizedProvider(input.preferredMode ?? "auto");
-  const { requirements, usedProvider, modelName } = await extractRequirements(
+  const { requirements, selectedTools, usedProvider, modelName } = await extractRequirements(
     input.requirementsText,
     providerConfig,
-    input.maxVideoSeconds ?? 180
+    input.maxVideoSeconds ?? 180,
+    fetchOpts.fetchImpl
   );
 
   const executionMode = usedProvider === "deterministic" ? "deterministic" : "live-llm";
@@ -58,8 +59,11 @@ export async function runDeadlinePilotAgent(
     });
   };
 
-  // Step 1: GitHub Verification (if required or URL provided)
-  const needsGithub = requirements.some((r) => r.category === "github") || Boolean(input.githubUrl);
+  // Step 1: GitHub Verification (if selected/required or URL provided)
+  const needsGithub =
+    selectedTools.includes("github_verify") ||
+    requirements.some((r) => r.category === "github") ||
+    Boolean(input.githubUrl);
   if (needsGithub) {
     const t0 = Date.now();
     if (!input.githubUrl) {
@@ -100,7 +104,9 @@ export async function runDeadlinePilotAgent(
 
   // Step 2: Live Deployment Verification + bounded conditional health follow-up
   const needsDeploy =
-    requirements.some((r) => r.category === "deployment") || Boolean(input.deploymentUrl);
+    selectedTools.includes("deployment_verify") ||
+    requirements.some((r) => r.category === "deployment") ||
+    Boolean(input.deploymentUrl);
   if (needsDeploy) {
     const t0 = Date.now();
     if (!input.deploymentUrl) {
@@ -142,7 +148,10 @@ export async function runDeadlinePilotAgent(
   }
 
   // Step 3: Demonstration Video Verification
-  const needsVideo = requirements.some((r) => r.category === "video") || Boolean(input.videoUrl);
+  const needsVideo =
+    selectedTools.includes("video_verify") ||
+    requirements.some((r) => r.category === "video") ||
+    Boolean(input.videoUrl);
   if (needsVideo) {
     const t0 = Date.now();
     if (!input.videoUrl) {
