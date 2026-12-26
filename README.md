@@ -5,7 +5,7 @@
 
 - **Live Public Deployment:** [https://deadlinepilot-henna.vercel.app](https://deadlinepilot-henna.vercel.app)
 - **Public GitHub Repository:** [https://github.com/flashvenkat/deadlinepilot](https://github.com/flashvenkat/deadlinepilot)
-- **Demo Video (`1m 43s`, `1080p`):** [docs/demo/DeadlinePilot_Demo.mp4](docs/demo/DeadlinePilot_Demo.mp4) | Thumbnail: [docs/demo/DeadlinePilot_Thumbnail.png](docs/demo/DeadlinePilot_Thumbnail.png)
+- **Demo Video (`1m 45s`, `1080p`):** [https://youtu.be/aZimGsgo-C4](https://youtu.be/aZimGsgo-C4) | Local MP4: [docs/demo/DeadlinePilot_Demo.mp4](docs/demo/DeadlinePilot_Demo.mp4) | Thumbnail: [docs/demo/DeadlinePilot_Thumbnail.png](docs/demo/DeadlinePilot_Thumbnail.png)
 
 DeadlinePilot is a tool-using submission readiness agent that autonomously parses hackathon requirements, verifies external deliverables (**GitHub repositories**, **live HTTPS deployments**, **demo videos**, and **timezone-aware deadlines**), detects silent submission blockers (404s, private repos, missing READMEs, expired cutoffs), prioritizes corrective actions, and enforces a **human-approval boundary** before external submission.
 
